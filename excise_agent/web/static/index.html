@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Excise Register — Liquor Wholesaler</title>
+<style>
+  :root {
+    --ink: #14213d; --paper: #f7f6f2; --line: #d8d6cc; --card: #ffffff;
+    --accent: #1d4ed8; --muted: #6b6a64; --bad: #b42318; --warn: #8a5a00; --ok: #15803d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 14px/1.5 -apple-system, system-ui, sans-serif; }
+  header { background: var(--ink); color: #fff; padding: 14px 22px; }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .2px; }
+  header p { margin: 2px 0 0; font-size: 12px; color: #b9c0d4; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 22px 60px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 16px 0; }
+  .tab { padding: 7px 14px; border: 1px solid var(--line); background: #fff; border-radius: 7px;
+         cursor: pointer; font-size: 13px; color: var(--muted); }
+  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .panel { display: none; } .panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 14px; } .card h3 { font-size: 13px; margin: 14px 0 6px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  label { font-size: 12px; color: var(--muted); }
+  input[type=date], textarea, input[type=text] {
+    font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background:#fff; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; }
+  button { font: inherit; background: var(--accent); color: #fff; border: 0; border-radius: 7px;
+           padding: 7px 14px; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eceae2; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .sev-high { color: var(--bad); font-weight: 600; } .sev-medium { color: var(--warn); }
+  .sev-low { color: var(--muted); }
+  pre.note { white-space: pre-wrap; background: #f3f4f8; border: 1px solid var(--line);
+             border-radius: 8px; padding: 12px; font: 13px/1.55 ui-monospace, monospace; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .pill { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:#eef; color:#3340a0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Excise &amp; Statutory Register</h1>
+  <p id="licensee">Liquor Wholesaler / Distributor — Goa</p>
+</header>
+<div class="wrap">
+  <div class="row">
+    <label>From <input type="date" id="start" value="2026-06-01"></label>
+    <label>To <input type="date" id="end" value="2026-06-30"></label>
+    <button class="ghost" onclick="loadAll()">Refresh</button>
+    <span class="pill">deterministic ledger · LLM agents</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-p="registers">Registers</div>
+    <div class="tab" data-p="discrepancies">Discrepancies</div>
+    <div class="tab" data-p="intake">Log a document</div>
+    <div class="tab" data-p="assistant">Assistant</div>
+    <div class="tab" data-p="audit">Audit trail</div>
+  </div>
+
+  <div class="panel active" id="p-registers"><div id="registers"></div></div>
+
+  <div class="panel" id="p-discrepancies">
+    <div class="card">
+      <h2>Compliance &amp; stock checks</h2>
+      <p class="muted">Deterministic checks (negative stock, missing permits/licenses, book-vs-physical, expiring licenses). AI writes a prioritised briefing.</p>
+      <button onclick="runDiscrepancies()">Run checks</button>
+      <div id="discrepancies"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-intake">
+    <div class="card">
+      <h2>Log a receipt or sale</h2>
+      <p class="muted">Paste a supplier invoice, dispatch note, or message. The intake agent classifies, extracts the lines, and records them through the ledger.</p>
+      <textarea id="intakeText" placeholder="e.g. Dispatched to Goa Wines, Calangute (license RET/GOA/1187) on 2026-06-05, transit pass TP/2026/1099: 20 cases Kingfisher Premium 650ml. Invoice SI-2099."></textarea>
+      <div class="row" style="margin-top:8px"><button onclick="submitIntake()">Extract &amp; record</button></div>
+      <div id="intakeResult"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-assistant">
+    <div class="card">
+      <h2>Operations assistant</h2>
+      <p class="muted">Ask in plain language — "log this invoice…", "show June stock", "any compliance problems?". The coordinator routes to the right agent/tool.</p>
+      <input type="text" id="askText" style="width:100%" placeholder="any compliance problems?">
+      <div class="row" style="margin-top:8px"><button onclick="ask()">Send</button></div>
+      <div id="askResult"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-audit"><div class="card"><h2>Audit trail</h2><div id="audit"></div></div></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const start = () => $("start").value, end = () => $("end").value;
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  $("p-" + t.dataset.p).classList.add("active");
+});
+
+function table(section) {
+  const cols = section.columns;
+  const head = cols.map(c => `<th class="${isNumCol(c.key) ? 'num':''}">${c.label}</th>`).join("");
+  const body = section.rows.map(r => "<tr>" + cols.map(c =>
+    `<td class="${isNumCol(c.key) ? 'num':''}">${fmt(r[c.key])}</td>`).join("") + "</tr>").join("");
+  return `<h3>${section.title}</h3><table><thead><tr>${head}</tr></thead><tbody>${body || emptyRow(cols.length)}</tbody></table>`;
+}
+const numKeys = new Set(["cases","bottles","opening_bottles","received_bottles","sold_bottles","closing_bottles"]);
+const isNumCol = (k) => numKeys.has(k);
+const fmt = (v) => (v === undefined || v === null || v === "") ? '<span class="muted">—</span>' : v;
+const emptyRow = (n) => `<tr><td colspan="${n}" class="muted">No rows in this period.</td></tr>`;
+
+async function loadRegisters() {
+  const rep = await (await fetch(`/api/report?start=${start()}&end=${end()}`)).json();
+  $("licensee").textContent = `${rep.licensee.name} · License ${rep.licensee.license_no} · ${rep.licensee.address}`;
+  $("registers").innerHTML = rep.sections.map(s => `<div class="card">${table(s)}</div>`).join("");
+}
+async function loadAudit() {
+  const rows = await (await fetch(`/api/audit`)).json();
+  const body = rows.map(r => `<tr><td>${r.id}</td><td>${r.ts}</td><td>${r.actor}</td><td>${r.action}</td><td>${r.entity} #${r.entity_id ?? ''}</td></tr>`).join("");
+  $("audit").innerHTML = `<table><thead><tr><th>#</th><th>When</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead><tbody>${body || emptyRow(5)}</tbody></table>`;
+}
+async function runDiscrepancies() {
+  $("discrepancies").innerHTML = '<p class="muted">Running…</p>';
+  const d = await (await fetch(`/api/discrepancies?explain=true`, {method:"POST"})).json();
+  const rows = (d.findings||[]).map(f => `<tr><td class="sev-${f.severity}">${f.severity.toUpperCase()}</td><td>${f.kind}</td><td>${f.ref}</td><td>${f.message}</td></tr>`).join("");
+  let html = `<table style="margin-top:10px"><thead><tr><th>Severity</th><th>Kind</th><th>Ref</th><th>Detail</th></tr></thead><tbody>${rows || emptyRow(4)}</tbody></table>`;
+  if (d.briefing) html += `<h3>AI briefing</h3><pre class="note">${esc(d.briefing)}</pre>`;
+  else if (d.briefing_error) html += `<p class="muted">${d.briefing_error}</p>`;
+  $("discrepancies").innerHTML = html;
+}
+async function submitIntake() {
+  $("intakeResult").innerHTML = '<p class="muted">Extracting…</p>';
+  const r = await (await fetch(`/api/intake`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({text: $("intakeText").value})})).json();
+  if (r.error) { $("intakeResult").innerHTML = `<p class="muted">${esc(r.error)}<br>${esc(r.hint||'')}</p>`; return; }
+  $("intakeResult").innerHTML = `<pre class="note">${esc(JSON.stringify(r, null, 2))}</pre>`;
+  loadRegisters(); loadAudit();
+}
+async function ask() {
+  $("askResult").innerHTML = '<p class="muted">Thinking…</p>';
+  const r = await (await fetch(`/api/coordinator`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({text: $("askText").value})})).json();
+  $("askResult").innerHTML = r.error ? `<p class="muted">${esc(r.error)}<br>${esc(r.hint||'')}</p>`
+    : `<pre class="note">${esc(r.reply)}</pre>`;
+  loadRegisters(); loadAudit();
+}
+const esc = (s) => (s||"").replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function loadAll() { loadRegisters(); loadAudit(); }
+loadAll();
+</script>
+</body>
+</html>
