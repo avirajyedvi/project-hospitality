@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///Users/aviraj/Downloads/multi_agent_use_cases.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Agent AI Use Cases — 6 Domains</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #f5f5f0; margin: 0; padding: 20px; color: #1a1a18; }
+  h1 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: #73726c; margin: 0 0 16px; }
+  .legend { display: flex; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .legend-label { font-size: 12px; font-weight: 500; color: #73726c; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #73726c; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; overflow: hidden; }
+  .card-header { padding: 10px 14px 9px; display: flex; align-items: center; gap: 10px; border-bottom: 0.5px solid #d3d1c7; }
+  .domain-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+  .card-header h3 { font-size: 13px; font-weight: 600; margin: 0; line-height: 1.2; }
+  .card-header p { font-size: 11px; color: #73726c; margin: 2px 0 0; }
+  .uc-row { padding: 8px 14px; border-bottom: 0.5px solid #e8e6de; }
+  .uc-row:last-child { border-bottom: none; }
+  .uc-title-row { display: flex; align-items: center; gap: 0; margin-bottom: 3px; }
+  .rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 600; background: #f1efe8; color: #73726c; flex-shrink: 0; margin-right: 6px; }
+  .uc-title { font-size: 12.5px; font-weight: 600; margin: 0; }
+  .uc-agents { font-size: 11.5px; color: #5f5e5a; margin: 3px 0 5px 24px; line-height: 1.45; }
+  .badges { display: flex; gap: 5px; flex-wrap: wrap; margin-left: 24px; }
+  .badge { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .badge-u-high { background: #eaf3de; color: #3b6d11; }
+  .badge-u-med  { background: #faeeda; color: #854f0b; }
+  .badge-f-high { background: #e6f1fb; color: #185fa5; }
+  .badge-f-med  { background: #f1efe8; color: #5f5e5a; border: 0.5px solid #b4b2a9; }
+  .footer { font-size: 11px; color: #888780; margin-top: 14px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Multi-Agent AI Systems — Real-World Use Cases</h1>
+<p class="subtitle">6 domains · 5 use cases each · ranked by utility and feasibility</p>
+
+<div class="legend">
+  <span class="legend-label">Utility:</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#eaf3de;border:1px solid #c0dd97"></span>High</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#faeeda;border:1px solid #fac775"></span>Medium</span>
+  <span class="legend-label" style="margin-left:10px">Feasibility:</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#e6f1fb;border:1px solid #b5d4f4"></span>High (build now)</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#f1efe8;border:1px solid #b4b2a9"></span>Medium (plan for)</span>
+</div>
+
+<div class="grid">
+
+  <!-- FINANCE & BANKING -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#e6f1fb">🏦</div>
+      <div><h3>Finance &amp; Banking</h3><p>Regulated · data-rich · high ROI on automation</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">KYC &amp; account opening pipeline</p></div>
+      <p class="uc-agents">Doc verifier · CIBIL score checker · Fraud detector · Form filler · Compliance validator · Approval orchestrator</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Real-time fraud detection &amp; alert</p></div>
+      <p class="uc-agents">Transaction monitor · Anomaly detector · Behavioural profiler · Case escalation · Notification dispatcher</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Loan underwriting &amp; credit decisioning</p></div>
+      <p class="uc-agents">Income verifier · Credit scorer · Risk assessor · Document extractor · Decision maker · Explanation generator</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Regulatory compliance &amp; reporting</p></div>
+      <p class="uc-agents">Data aggregator · Rule checker · Report generator · Audit trail recorder · Submission agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Customer query resolution &amp; support</p></div>
+      <p class="uc-agents">Intent classifier · Account data fetcher · FAQ responder · Escalation handler · Sentiment monitor</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+  </div>
+
+  <!-- LOGISTICS & SUPPLY CHAIN -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#eaf3de">🚚</div>
+      <div><h3>Logistics &amp; Supply Chain</h3><p>Time-critical · high complexity · cost-sensitive</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">Route optimization &amp; last-mile delivery</p></div>
+      <p class="uc-agents">Route planner · Traffic analyser · Load optimizer · Driver assignment · ETA predictor · Customer notifier</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Shipment tracking &amp; exception management</p></div>
+      <p class="uc-agents">GPS tracker · Delay detector · Rerouting planner · Vendor communicator · SLA monitor · Alert dispatcher</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Supplier risk &amp; procurement intelligence</p></div>
+      <p class="uc-agents">Supplier scorer · Market monitor · Demand forecaster · Contract analyser · Alternative sourcing agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Customs clearance &amp; trade compliance</p></div>
+      <p class="uc-agents">Document extractor · HS code classifier · Duty calculator · Compliance checker · Filing agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Demand forecasting &amp; replenishment planning</p></div>
+      <p class="uc-agents">Sales trend analyser · Seasonality modeller · Reorder trigger · Vendor PO generator · Inventory sync agent</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY & WAREHOUSE -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#faeeda">🏭</div>
+      <div><h3>Inventory &amp; Warehouse</h3><p>Repetitive ops · real-time sync · accuracy-critical</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">Automated receiving, putaway &amp; slotting</p></div>
+      <p class="uc-agents">Barcode/RFID reader · SKU classifier · Location optimizer · Slotting agent · WMS updater · Conflict resolver</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Order picking, packing &amp; dispatch</p></div>
+      <p class="uc-agents">Order prioritiser · Pick path optimizer · Packing instruction agent · Label generator · Courier selector · Manifest creator</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Cycle count &amp; inventory accuracy management</p></div>
+      <p class="uc-agents">Count scheduler · Discrepancy detector · Root cause analyser · Reconciliation agent · Audit reporter</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Returns processing &amp; reverse logistics</p></div>
+      <p class="uc-agents">Return reason classifier · Condition inspector · Restock/refurbish decider · Refund trigger · Vendor return agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Safety compliance &amp; equipment maintenance</p></div>
+      <p class="uc-agents">Sensor monitor · Anomaly detector · Maintenance scheduler · Incident reporter · Compliance checker</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+  </div>
+
+  <!-- HEALTHCARE & MEDICAL -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#fcebeb">🏥</div>
+      <div><h3>Healthcare &amp; Medical</h3><p>High stakes · regulated · massive data volume</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">Patient intake, triage &amp; appointment scheduling</p></div>
+      <p class="uc-agents">Symptom collector · Triage classifier · Doctor matcher · Slot booking agent · Insurance verifier · Reminder dispatcher</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Clinical documentation &amp; medical coding</p></div>
+      <p class="uc-agents">Transcription agent · ICD-10 coder · CPT code mapper · Compliance checker · EHR updater · Audit agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Drug interaction &amp; prescription validation</p></div>
+      <p class="uc-agents">Prescription reader · Drug DB query agent · Interaction checker · Allergy validator · Pharmacist alert agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Medical imaging analysis &amp; diagnostic assist</p></div>
+      <p class="uc-agents">Image ingestion agent · Pre-processor · Anomaly detector · Radiologist summary agent · Second opinion router</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Post-discharge monitoring &amp; chronic care</p></div>
+      <p class="uc-agents">Wearable data collector · Vitals analyser · Medication adherence checker · Alert generator · Care coordinator</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+  </div>
+
+  <!-- HOSPITALITY & FOOD -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#eeedfe">🍽️</div>
+      <div><h3>Hospitality &amp; Food Industry</h3><p>High volume · real-time demand · customer-facing</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">Hotel booking, room assignment &amp; concierge</p></div>
+      <p class="uc-agents">Availability checker · Pricing engine · Room assigner · Preference matcher · Concierge assistant · Feedback collector</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Restaurant order management &amp; kitchen routing</p></div>
+      <p class="uc-agents">Order intake agent · Allergy checker · Kitchen queue router · Inventory deductor · Delivery timer · Table status agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Food delivery dispatch &amp; route optimization</p></div>
+      <p class="uc-agents">Order receiver · Nearest rider assigner · Route optimizer · ETA predictor · Customer notifier · Rating collector</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Dynamic pricing &amp; revenue management</p></div>
+      <p class="uc-agents">Demand forecaster · Competitor price monitor · Occupancy analyser · Price recommendation agent · Channel sync agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Guest feedback analysis &amp; service recovery</p></div>
+      <p class="uc-agents">Review aggregator · Sentiment analyser · Issue classifier · Staff alert agent · Resolution tracker · Response drafter</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+  </div>
+
+  <!-- E-COMMERCE & DELIVERY -->
+  <div class="card">
+    <div class="card-header">
+      <div class="domain-icon" style="background:#e1f5ee">🛒</div>
+      <div><h3>E-commerce &amp; Delivery</h3><p>Scale-first · personalisation-heavy · return-prone</p></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">1</span><p class="uc-title">Personalised product recommendation &amp; cross-sell</p></div>
+      <p class="uc-agents">Behaviour tracker · Preference profiler · Catalogue search agent · Ranking agent · A/B test coordinator · Nudge dispatcher</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">2</span><p class="uc-title">Order fulfilment &amp; proactive tracking comms</p></div>
+      <p class="uc-agents">Order validator · Warehouse picker · Courier integrator · Status tracker · Delay predictor · Customer notifier</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-high">High feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">3</span><p class="uc-title">Dynamic pricing &amp; promotional campaign management</p></div>
+      <p class="uc-agents">Competitor price scraper · Margin calculator · Promotion planner · Segment targeter · Offer publisher · Performance analyser</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">4</span><p class="uc-title">Seller onboarding &amp; catalogue quality</p></div>
+      <p class="uc-agents">Document verifier · Category mapper · Image quality checker · Description enhancer · Policy compliance agent · Approval agent</p>
+      <div class="badges"><span class="badge badge-u-high">High utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+    <div class="uc-row">
+      <div class="uc-title-row"><span class="rank">5</span><p class="uc-title">Returns abuse detection &amp; refund decisioning</p></div>
+      <p class="uc-agents">Return request analyser · Pattern detector · Abuse scorer · Policy matcher · Refund/reject decider · Appeal handler</p>
+      <div class="badges"><span class="badge badge-u-med">Medium utility</span><span class="badge badge-f-med">Medium feasibility</span></div>
+    </div>
+  </div>
+
+</div>
+
+<p class="footer">30 use cases across 6 domains — each listing the constituent agents that form the multi-agent system</p>
+
+
+</body></html>

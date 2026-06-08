@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goa Multi-Agent Opportunity Map — Hospitality &amp; Alcohol Trade</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f0; margin: 0; padding: 22px; color: #1a1a18; }
+  h1 { font-size: 21px; font-weight: 600; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #73726c; margin: 0 0 18px; max-width: 720px; line-height: 1.5; }
+  .legend { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; padding: 10px 14px; background:#fff; border:0.5px solid #d3d1c7; border-radius:10px;}
+  .legend-label { font-size: 12px; font-weight: 600; color: #5f5e5a; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #73726c; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .industry { margin-bottom: 26px; }
+  .ind-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .ind-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:21px; flex-shrink:0;}
+  .ind-head h2 { font-size:17px; font-weight:600; margin:0; }
+  .ind-head p { font-size:12px; color:#73726c; margin:2px 0 0; }
+  .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .dept-card { background:#fff; border:0.5px solid #d3d1c7; border-radius:11px; overflow:hidden; }
+  .dept-head { padding:9px 13px; font-size:12px; font-weight:600; color:#3d3d3a; background:#faf9f5; border-bottom:0.5px solid #e8e6de; display:flex; align-items:center; gap:7px;}
+  .uc { padding:9px 13px; border-bottom:0.5px solid #efeee8; }
+  .uc:last-child { border-bottom:none; }
+  .uc-title { font-size:12.5px; font-weight:600; margin:0 0 3px; }
+  .uc-agents { font-size:11px; color:#5f5e5a; margin:0 0 4px; line-height:1.4; }
+  .uc-pain { font-size:11px; color:#993c1d; margin:0 0 5px; line-height:1.4; font-style:italic; }
+  .badges { display:flex; gap:5px; flex-wrap:wrap; }
+  .badge { font-size:9.5px; padding:2px 7px; border-radius:4px; font-weight:600; }
+  .b-uh { background:#eaf3de; color:#3b6d11; }
+  .b-um { background:#faeeda; color:#854f0b; }
+  .b-fh { background:#e6f1fb; color:#185fa5; }
+  .b-fm { background:#f1efe8; color:#5f5e5a; border:0.5px solid #b4b2a9; }
+  .star { display:inline-block; background:#534ab7; color:#fff; font-size:9px; font-weight:700; padding:2px 7px; border-radius:4px; margin-left:6px; vertical-align:middle;}
+  .poc { background:#eeedfe; border:1.5px solid #7f77dd; border-radius:11px; padding:14px 16px; margin-bottom:14px;}
+  .poc h3 { font-size:14px; font-weight:600; margin:0 0 6px; color:#3c3489;}
+  .poc p { font-size:12.5px; color:#3d3d3a; margin:0 0 6px; line-height:1.5;}
+  .reco-wrap { margin-top:8px; }
+  .reco-wrap h2 { font-size:17px; font-weight:600; margin:0 0 12px;}
+  .footer { font-size:11px; color:#888780; margin-top:18px; text-align:center; }
+</style>
+</head>
+<body>
+
+<h1>Goa Multi-Agent AI — Opportunity Map</h1>
+<p class="sub">Two target industries, mapped across all departments. Each app lists its constituent agents, the Goa-specific pain it kills, and utility/feasibility ratings. ⭐ marks the recommended starting points.</p>
+
+<div class="legend">
+  <span class="legend-label">Utility:</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#eaf3de;border:1px solid #c0dd97"></span>High</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#faeeda;border:1px solid #fac775"></span>Medium</span>
+  <span class="legend-label" style="margin-left:10px">Feasibility:</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#e6f1fb;border:1px solid #b5d4f4"></span>High (build now)</span>
+  <span class="legend-item"><span class="legend-dot" style="background:#f1efe8;border:1px solid #b4b2a9"></span>Medium (plan for)</span>
+  <span class="legend-item"><span class="star" style="margin:0">POC</span>Recommended pilot</span>
+</div>
+
+<!-- ===================== INDUSTRY 1 ===================== -->
+<div class="industry">
+  <div class="ind-head">
+    <div class="ind-icon" style="background:#eeedfe">🍸</div>
+    <div><h2>1 · Hospitality &amp; Nightlife</h2><p>Hotels, resorts, restaurants, beach shacks, cafés, bars, clubs — built for the masses, not just 5-stars</p></div>
+  </div>
+  <div class="dept-grid">
+
+    <div class="dept-card">
+      <div class="dept-head">🛎️ Operations &amp; Front-of-House</div>
+      <div class="uc">
+        <p class="uc-title">WhatsApp booking &amp; ordering concierge <span class="star">POC 1</span></p>
+        <p class="uc-agents">Intake · Availability checker · Booking/order taker · Upsell · Confirmation &amp; reminder · CRM logger</p>
+        <p class="uc-pain">Everything in Goa runs on WhatsApp. Missed/late replies at peak = lost covers &amp; rooms; no night staff to answer.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Multi-platform reputation manager</p>
+        <p class="uc-agents">Review aggregator (Google/Zomato/TripAdvisor/Booking) · Sentiment classifier · Response drafter · Issue escalator · Insight reporter</p>
+        <p class="uc-pain">Tourists pick by reviews. Small places can't monitor 4 platforms; one unanswered bad review sinks a shack.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">📣 Marketing</div>
+      <div class="uc">
+        <p class="uc-title">Social content &amp; event-promo agent</p>
+        <p class="uc-agents">Content generator · Event/festival campaign planner · Post scheduler · Hashtag/trend agent · Performance tracker</p>
+        <p class="uc-pain">Nightlife lives on event hype; small clubs/cafés can't afford agencies or post daily across IG/FB.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Seasonal demand campaign orchestrator</p>
+        <p class="uc-agents">Season/occupancy sensor · Offer designer · Channel publisher · Re-engagement (past guests) agent</p>
+        <p class="uc-pain">Brutal seasonality (peak Nov–Feb vs dead monsoon) — nobody systematically fills off-season.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">💰 Sales &amp; Revenue</div>
+      <div class="uc">
+        <p class="uc-title">Dynamic pricing &amp; yield agent</p>
+        <p class="uc-agents">Demand forecaster · Competitor-rate monitor · Event-calendar (Sunburn/NYE/Christmas) agent · Price recommender · Channel sync</p>
+        <p class="uc-pain">Rates swing 5–10x season to season &amp; around events; most fix prices by gut and leave money on the table.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Group/event &amp; package booking agent</p>
+        <p class="uc-agents">Enquiry qualifier · Quote builder · Package customizer · Follow-up nudger · Conversion tracker</p>
+        <p class="uc-pain">Wedding/corporate/party enquiries get lost in inboxes; slow quotes lose high-value bookings.</p>
+        <div class="badges"><span class="badge b-um">Medium utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">👥 HR &amp; Staffing</div>
+      <div class="uc">
+        <p class="uc-title">Seasonal hiring &amp; onboarding agent</p>
+        <p class="uc-agents">JD writer · Candidate sourcer · Screener · Interview scheduler · Onboarding/doc agent</p>
+        <p class="uc-pain">Massive seasonal churn &amp; migrant labour; places scramble to hire fast every November.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Shift roster &amp; attendance optimizer</p>
+        <p class="uc-agents">Demand-aware scheduler · Leave/swap handler · Attendance logger · Payroll-hours calculator</p>
+        <p class="uc-pain">Rostering done on paper/WhatsApp; over/under-staffing daily, disputes over hours.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">📦 Supply &amp; Inventory</div>
+      <div class="uc">
+        <p class="uc-title">F&amp;B + bar inventory &amp; pilferage agent</p>
+        <p class="uc-agents">Stock counter · Recipe/cost mapper · Variance/pilferage detector · Wastage tracker · Reorder trigger</p>
+        <p class="uc-pain">Bar/alcohol pilferage is rampant; food cost &amp; pour cost untracked = silent margin leak.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Auto-reorder &amp; supplier coordination agent</p>
+        <p class="uc-agents">Par-level monitor · Supplier picker · WhatsApp PO sender · Delivery confirmer · GRN logger</p>
+        <p class="uc-pain">Reordering is manual WhatsApp chaos with dozens of suppliers; stock-outs at peak hurt.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">🧾 Finance &amp; Compliance</div>
+      <div class="uc">
+        <p class="uc-title">Daily sales &amp; aggregator-payout reconciler</p>
+        <p class="uc-agents">POS/cash collector · Zomato/Swiggy payout matcher · Discrepancy flagger · GST/invoice agent · Daybook closer</p>
+        <p class="uc-pain">Reconciling cash + cards + aggregator payouts (with commissions) is a daily nightmare; leakage goes unnoticed.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">License &amp; permit renewal tracker</p>
+        <p class="uc-agents">License registry · Renewal-deadline watcher · Doc-prep agent · Excise/FSSAI/music/fire reminder · Filing helper</p>
+        <p class="uc-pain">Bar/excise + FSSAI + music + tourism + fire NOC — many licenses, severe penalties for lapses.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== INDUSTRY 2 ===================== -->
+<div class="industry">
+  <div class="ind-head">
+    <div class="ind-icon" style="background:#e1f5ee">🍾</div>
+    <div><h2>2 · Alcohol Retail &amp; Wholesale</h2><p>Liquor shops, distributors, wholesalers — a high-pain, near-zero-software niche with strong willingness to pay</p></div>
+  </div>
+  <div class="dept-grid">
+
+    <div class="dept-card">
+      <div class="dept-head">⚖️ Excise &amp; Compliance <span style="font-weight:400;color:#993c1d;font-size:10px">— the killer app</span></div>
+      <div class="uc">
+        <p class="uc-title">Excise register &amp; statutory reporting agent <span class="star">POC 2</span></p>
+        <p class="uc-agents">Sales logger · Stock-register maintainer · Excise-format report generator · Discrepancy flagger · Audit-trail keeper</p>
+        <p class="uc-pain">Daily statutory registers &amp; excise reporting are manual; errors risk fines &amp; license suspension. Nobody has good software.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">License, quota &amp; renewal tracker</p>
+        <p class="uc-agents">License registry · Quota/permit monitor · Renewal reminder · Doc-prep agent</p>
+        <p class="uc-pain">Excise licenses, purchase quotas &amp; renewals tracked on paper; a missed deadline can shut the shop.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">📦 Inventory</div>
+      <div class="uc">
+        <p class="uc-title">Multi-SKU stock &amp; demand agent <span class="star">POC 2</span></p>
+        <p class="uc-agents">SKU/brand/size tracker · Batch &amp; expiry monitor · Demand forecaster (events/season) · Auto-reorder · Dead-stock flagger</p>
+        <p class="uc-pain">Thousands of SKUs across brands/sizes; ordering by memory causes stock-outs of fast movers &amp; cash stuck in slow ones.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">🤝 Sales &amp; Ordering (wholesale)</div>
+      <div class="uc">
+        <p class="uc-title">Distributor↔retailer ordering agent</p>
+        <p class="uc-agents">WhatsApp order intake · Catalogue/price matcher · Credit-limit checker · Order confirmer · Dispatch handoff</p>
+        <p class="uc-pain">Retailers order by phone/paper; wholesalers juggle hundreds of accounts manually with constant errors.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+      <div class="uc">
+        <p class="uc-title">Price-list &amp; scheme management agent</p>
+        <p class="uc-agents">MRP/duty-change updater · Brand-scheme parser · Margin calculator · Retailer-notification agent</p>
+        <p class="uc-pain">MRP, excise duty &amp; brand schemes change constantly; manual updates cause wrong billing &amp; lost scheme benefits.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">💵 Finance &amp; Credit</div>
+      <div class="uc">
+        <p class="uc-title">Ledger &amp; credit-recovery agent</p>
+        <p class="uc-agents">Ledger reconciler · Due-date tracker · Payment-reminder (WhatsApp) agent · Aging-report generator · Risk flagger</p>
+        <p class="uc-pain">Wholesalers extend credit to many retailers; recovery &amp; reconciliation is the #1 financial headache.</p>
+        <div class="badges"><span class="badge b-uh">High utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">🚚 Logistics &amp; Distribution</div>
+      <div class="uc">
+        <p class="uc-title">Delivery dispatch &amp; route agent</p>
+        <p class="uc-agents">Order batcher · Route optimizer · Driver assigner · Delivery-proof &amp; tracking agent</p>
+        <p class="uc-pain">Distributor fleets plan routes ad-hoc; fuel &amp; time wasted, deliveries untracked.</p>
+        <div class="badges"><span class="badge b-um">Medium utility</span><span class="badge b-fh">High feasibility</span></div>
+      </div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-head">📣 Marketing (brand/trade)</div>
+      <div class="uc">
+        <p class="uc-title">Retailer engagement &amp; new-launch push</p>
+        <p class="uc-agents">Segment targeter · New-SKU announcer · Scheme broadcaster · Uptake tracker</p>
+        <p class="uc-pain">New launches &amp; schemes don't reach retailers systematically; relationship-driven, no data.</p>
+        <div class="badges"><span class="badge b-um">Medium utility</span><span class="badge b-fm">Medium feasibility</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== RECOMMENDATION ===================== -->
+<div class="reco-wrap">
+  <h2>Recommended starting wedge</h2>
+  <div class="poc">
+    <h3>⭐ POC 1 — Hospitality WhatsApp Concierge (fast win, broad pitch surface)</h3>
+    <p>A multi-agent WhatsApp assistant that takes bookings/orders, checks availability, upsells, confirms, and logs to a mini-CRM — for shacks, cafés, bars and small hotels. Demos in days, ROI is obvious (captured revenue), integration barrier is near-zero, and the addressable market in Goa is in the thousands. This builds your reference clients and cash.</p>
+  </div>
+  <div class="poc" style="background:#e1f5ee;border-color:#1d9e75;">
+    <h3 style="color:#0f6e56;">⭐ POC 2 — Liquor Excise + Inventory + Reorder Agent (the moat)</h3>
+    <p>Target the under-served alcohol niche with a statutory-register + multi-SKU inventory + auto-reorder agent. Acute legal pain, almost no competition, sticky once adopted, recurring revenue. Harder (excise format + accuracy) but defensible. Crucially, it <strong>reuses the WhatsApp-intake, inventory, reorder &amp; reconciliation agents</strong> you already built in POC 1.</p>
+  </div>
+</div>
+
+<p class="footer">Two industries · ~20 applications · one shared multi-agent platform. Regulatory/excise specifics to be validated during development.</p>
+</body>
+</html>
